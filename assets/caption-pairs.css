@@ -1,0 +1,28 @@
+/* 1080x1920 starting point. Each .caption-pair owns BOTH its zh and en.
+   Inspect actual glyph bounds; split time blocks before shrinking.
+   Load verified local fonts as KouboKai / KouboEN before rendering. */
+.koubo-caption-band {
+  position: absolute; left: 64px; right: 144px; bottom: 460px;
+  display: flex; flex-direction: column; gap: 12px;
+  z-index: 80; color: #fffdf4; pointer-events: none;
+}
+.koubo-caption-band * { box-sizing: border-box; }
+.caption-pair { max-width: 100%; padding: 16px 12px 10px; }
+.caption-pair p { margin: 0; }
+.caption-pair .zh {
+  font-family: KouboKai, "Kaiti SC", STKaiti, KaiTi;
+  font-weight: 700; font-size: 96px; line-height: 1.3; white-space: nowrap;
+  -webkit-text-stroke: 4px #090d13; paint-order: stroke fill;
+  text-shadow: 4px 6px 2px #090d13, 0 0 9px #090d13;
+}
+.caption-pair .keyword { color: #f6dc59; font-size: 112px; }
+.caption-pair .en {
+  margin-top: 12px;
+  font-family: KouboEN, "Times New Roman", Times, serif;
+  font-weight: 700; font-size: 44px; line-height: 1.1;
+  -webkit-text-stroke: 1.5px #090d13; paint-order: stroke fill;
+  text-shadow: 2px 3px 1px #090d13, 0 0 7px #090d13;
+}
+.caption-pair.align-left { align-self: flex-start; text-align: left; }
+.caption-pair.align-right { align-self: flex-end; text-align: right; }
+.caption-pair.align-center { align-self: center; text-align: center; }
